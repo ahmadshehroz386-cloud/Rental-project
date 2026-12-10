@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartPark – Parking Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<aside>
+  <div class="logo"><i>P</i>SmartPark</div>
+  <nav aria-label="Main">
+    <a href="#dashboard" class="on">Dashboard</a>
+    <a href="#slots">Parking slots</a>
+    <a href="#entry">Vehicle entry</a>
+    <a href="#exit">Exit and billing</a>
+    <a href="#history">History</a>
+    <a href="#erd">Database design</a>
+  </nav>
+  <div class="who">Signed in as<br><b style="color:#fff">Admin</b></div>
+</aside>
+<main>
+<div class="view on" id="v-dashboard">
+  <header>
+    <div><h1 id="hello">Welcome back</h1><p id="date"></p></div>
+    <div class="btns"><button id="theme">Dark mode</button><button class="pri" id="newEntry">New vehicle entry</button></div>
+  </header>
+
+  <section class="stats" aria-label="Today at a glance">
+    <div class="stat"><div class="num" id="sTotal">0</div><span>Total slots</span></div>
+    <div class="stat"><div class="num" id="sBusy" style="color:var(--busy)">0</div><span>Occupied</span></div>
+    <div class="stat"><div class="num" id="sFree" style="color:var(--free)">0</div><span>Available</span></div>
+    <div class="stat"><div class="num" id="sEarn">Rs 0</div><span>Earned today</span></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Floor 1 · Live slot map</h2>
+      <p>Click a bay to see who is parked there, or to start an entry.</p>
+      <div class="lot" id="lot"></div>
+      <div class="legend"><span><b style="background:var(--free)"></b>Available</span><span><b style="background:var(--busy)"></b>Occupied</span></div>
+    </div>
+    <div class="card detail" id="detail">
+      <h2>Slot details</h2>
+      <p>Select a slot from the map.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Revenue this week</h2>
+      <p id="weekNote">Rupees collected per day</p>
+      <div class="bars" id="bars"></div>
+      <div class="days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </div>
+    <div class="card">
+      <h2>Rates per hour</h2>
+      <p>Used to calculate every bill</p>
+      <table style="min-width:0"><tr><th>Vehicle</th><th>Rate</th></tr><tr><td>Bike</td><td>Rs 20</td></tr><tr><td>Car</td><td>Rs 50</td></tr><tr><td>VIP bay</td><td>Rs 90</td></tr></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Recent activity</h2>
+    <p>Latest entries and exits</p>
+    <div class="tw"><table>
+      <thead><tr><th>Vehicle no.</th><th>Owner</th><th>Type</th><th>Slot</th><th>Entry</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+</div>
+
+<div class="view" id="v-slots">
+  <header><div><h1>Parking slots</h1><p>Every bay and who is parked in it right now</p></div></header>
+  <div class="card"><div class="tw"><table><thead><tr><th>Slot</th><th>Status</th><th>Vehicle no.</th><th>Owner</th><th>Entered</th></tr></thead><tbody id="slotRows"></tbody></table></div></div>
+</div>
+
+<div class="view" id="v-entry">
+  <header><div><h1>Vehicle entry</h1><p>Register a vehicle and assign it a free slot</p></div></header>
+  <div class="card"><div class="form">
+    <label>Owner name<input id="fOwner" autocomplete="off"></label>
+    <label>Phone<input id="fPhone" inputmode="tel"></label>
+    <label>Vehicle number<input id="fPlate" placeholder="LEA-1234" autocomplete="off"></label>
+    <label>Vehicle type<select id="fType"><option>Car</option><option>Bike</option></select></label>
+    <label>Slot<select id="fSlot"></select></label>
+  </div><button class="pri" id="fSave" style="margin-top:16px">Save entry</button></div>
+</div>
+
+<div class="view" id="v-exit">
+  <header><div><h1>Exit and billing</h1><p>Find a parked vehicle by its number and collect payment</p></div></header>
+  <div class="card"><div class="form"><label>Vehicle number<input id="xPlate" placeholder="LEA-4821" autocomplete="off"></label></div>
+  <button class="pri" id="xFind" style="margin-top:16px">Find vehicle</button><div id="xOut" style="margin-top:20px"></div></div>
+</div>
+
+<div class="view" id="v-history">
+  <header><div><h1>History</h1><p>All parked and exited vehicles</p></div></header>
+  <div class="card"><input id="hSearch" placeholder="Search by vehicle number or owner" style="margin-bottom:12px;width:100%;max-width:360px">
+  <div class="tw"><table><thead><tr><th>Vehicle no.</th><th>Owner</th><th>Type</th><th>Slot</th><th>Entry</th><th>Exit</th><th>Amount</th><th>Status</th></tr></thead><tbody id="hRows"></tbody></table></div></div>
+</div>
+
+<div class="view" id="v-erd">
+  <header><div><h1>Database design</h1><p>Entity relationship diagram of the SmartPark system</p></div></header>
+  <div class="erd" id="erdBox"></div>
+  <div class="card" style="margin-top:20px"><h2>Relationships</h2><p>How the tables connect</p><div class="tw"><table style="min-width:0"><tr><th>From</th><th>To</th><th>Type</th></tr><tr><td>Customer</td><td>Vehicle</td><td>One to many</td></tr><tr><td>Vehicle</td><td>Parking_Record</td><td>One to many</td></tr><tr><td>Parking_Slot</td><td>Parking_Record</td><td>One to many</td></tr><tr><td>User</td><td>Parking_Record</td><td>One to many</td></tr><tr><td>Parking_Record</td><td>Payment</td><td>One to one</td></tr></table></div><p style="margin:12px 0 0">Rate has no foreign key. At billing time the rate is picked by matching the vehicle type.</p></div>
+</div>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+
+</body>
+</html>
